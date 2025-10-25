@@ -1,0 +1,6 @@
+@CST324Lab3_HostAddress = http://localhost:5131
+
+GET {{CST324Lab3_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,38 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113 d17.12
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CST324Lab3MyGuitarShop.api", "CST324Lab3MyGuitarShop.api.csproj", "{04DB79A6-F288-4D91-AB91-7A2989865751}"
+	ProjectSection(ProjectDependencies) = postProject
+		{7B487DCB-3B70-4FFA-BF53-DC8BCCB3BE96} = {7B487DCB-3B70-4FFA-BF53-DC8BCCB3BE96}
+		{823F64D1-BD91-47B3-BB1C-E9A9ED915C2E} = {823F64D1-BD91-47B3-BB1C-E9A9ED915C2E}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyGuitarShop.Common", "..\MyGuitarShop.Common\MyGuitarShop.Common.csproj", "{823F64D1-BD91-47B3-BB1C-E9A9ED915C2E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyGuitarShop.Data.Ado", "..\MyGuitarShop.Data.Ado\MyGuitarShop.Data.Ado.csproj", "{7B487DCB-3B70-4FFA-BF53-DC8BCCB3BE96}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{04DB79A6-F288-4D91-AB91-7A2989865751}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{04DB79A6-F288-4D91-AB91-7A2989865751}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{04DB79A6-F288-4D91-AB91-7A2989865751}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{04DB79A6-F288-4D91-AB91-7A2989865751}.Release|Any CPU.Build.0 = Release|Any CPU
+		{823F64D1-BD91-47B3-BB1C-E9A9ED915C2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{823F64D1-BD91-47B3-BB1C-E9A9ED915C2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{823F64D1-BD91-47B3-BB1C-E9A9ED915C2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{823F64D1-BD91-47B3-BB1C-E9A9ED915C2E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7B487DCB-3B70-4FFA-BF53-DC8BCCB3BE96}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7B487DCB-3B70-4FFA-BF53-DC8BCCB3BE96}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7B487DCB-3B70-4FFA-BF53-DC8BCCB3BE96}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7B487DCB-3B70-4FFA-BF53-DC8BCCB3BE96}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
