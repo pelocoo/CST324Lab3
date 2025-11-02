@@ -15,6 +15,8 @@ namespace CST324Lab3
             {
                 var builder = WebApplication.CreateBuilder(args);
 
+                AddLogging(builder);
+
                 AddServices(builder);
 
                 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
