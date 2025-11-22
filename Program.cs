@@ -4,15 +4,25 @@ using System.Diagnostics;
 using Azure.Core;
 using Microsoft.AspNetCore.HttpLogging;
 using MyGuitarShop.Data.Ado.Factories;
+using MyGuitarShop.Data.Ado.Repository;
+using MyGuitarShop.Data.Ado.Entities;
+using MyGuitarShop.Common.Interfaces;
+using MyGuitarShop.Common.DTOs;
+using Microsoft.Extensions.DependencyInjection;
+using System;
+using MongoDB.Driver;
+using Microsoft.AspNetCore.Mvc.Controllers;
 
-namespace CST324Lab3
+
+
+namespace CST324Lab3MyGuitarShop
 {
     public static class Program
     {
         public static async Task Main(string[] args)
         {
-            try
-            {
+           // try
+            //{
                 var builder = WebApplication.CreateBuilder(args);
 
                 AddLogging(builder);
@@ -35,14 +45,14 @@ namespace CST324Lab3
                 }
                 ConfigureApplication(app);
                 await app.RunAsync();
-
+/*
             }
             catch (Exception ex)
             {
 
                 if(Debugger.IsAttached) Debugger.Break();
                 Console.WriteLine(ex.Message);
-            }
+            }*/
 
            
         }
@@ -76,6 +86,9 @@ namespace CST324Lab3
 
             app.UseAuthorization();
 
+            var controllerTypes = app.Services.GetService<IEnumerable<ControllerActionDescriptor>>();
+            Console.WriteLine("Controllers: " + (controllerTypes == null ? "null" : "found"));
+
 
             app.MapControllers();
 
@@ -88,7 +101,24 @@ namespace CST324Lab3
 
             builder.Services.AddSingleton(new SqlConnectionFactory(connectionString));
 
-            //builder.Services.AddScoped<ProductRepo>();
+            builder.Services.AddScoped<IRepository<ProductDto>, ProductRepo>();
+
+          
+
+            //MongoDB Specific
+            var mongoConnectionString = builder.Configuration.GetConnectionString("MongoDb")
+                ?? throw new InvalidOperationException("MongoDb connection string not found.");
+
+
+            Console.WriteLine("Creating MongoClient...");
+
+            builder.Services.AddSingleton<IMongoClient>(sp =>
+            {
+                Console.WriteLine("MongoClient factory invoked");
+                var mongoClient = new MongoClient(mongoConnectionString);
+                Console.WriteLine("MongoClient created OK");
+                return mongoClient;
+            }); 
 
             // Add services to the container
             builder.Services.AddControllers();

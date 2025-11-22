@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using MongoDB.Driver;
 using MyGuitarShop.Data.Ado.Factories;
 
 namespace CST324Lab3MyGuitarShop.api.Controllers
@@ -8,7 +9,8 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
     [ApiController]
     public class HealthController(
         ILogger<HealthController> logger,
-        SqlConnectionFactory sqlConnectionFactory)
+        SqlConnectionFactory sqlConnectionFactory,
+        IMongoClient mongoClient)
         : ControllerBase
     {
         [HttpGet]
@@ -36,6 +38,29 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
             {
                 logger.LogCritical("Database health check failed");
                 return StatusCode(503, "Database Unhealthy");
+            }
+        }
+
+        [HttpGet("db/mongo")]
+        public async Task<IActionResult> GetMongoHealthAsync()
+        {
+            try
+            {
+                var response = await mongoClient.ListDatabaseNamesAsync();
+                    
+                var databaseNames = await response.ToListAsync() ?? [];
+
+                if (databaseNames.Count() == 0)
+                {
+                    throw new Exception("Cannot connect to Mongo Database");
+                }
+
+                return Ok(new { Message = "Mongo Connection Successfu!", databaseNames});
+            }
+            catch (Exception)
+            {
+                logger.LogCritical("Mongo Database health check failed");
+                return StatusCode(503, "Mongo Database connection unsuccessful");
             }
         }
     }

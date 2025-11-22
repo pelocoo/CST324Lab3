@@ -1,6 +1,9 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MyGuitarShop.Data.Ado.Repository;
+using MyGuitarShop.Data.Ado.Entities;
+using MyGuitarShop.Common.Interfaces;
+using MyGuitarShop.Common.DTOs;
 
 namespace CST324Lab3MyGuitarShop.api.Controllers
 {
@@ -8,22 +11,101 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
     [ApiController]
     public class ProductsController(
         ILogger<ProductsController> logger,
-        ProductRepo repo
+        IRepository<ProductDto> repo
         ) : ControllerBase
     {
         [HttpGet]
-        public async Task<IActionResult> Get()
+        public async Task<IActionResult> GetAsync()
         {
             try
             {
-                var products = await repo.GetAllProductsAsync();
-                return Ok(products.Select(p=>p.ProductName));
+                var products = await repo.GetAllAsync();
+                return Ok(products);
             }
-            catch ( Exception ex )
+            catch (Exception ex)
             {
                 logger.LogError(ex, "Error retrieving Products");
                 return StatusCode(StatusCodes.Status500InternalServerError, "Internal server error");
             }
         }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetByIdAsync(int id)
+        {
+            try
+            {
+                var product = await repo.FindByIdAnsync(id);
+                if (product == null)
+                {
+                    return NotFound();
+                }
+                return Ok(product);
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "Error retrieving product with ID {ProductID}", id);
+                return StatusCode(StatusCodes.Status500InternalServerError, "Internal server error");
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateProductAsunc(ProductDto newproduct)
+        {
+            try
+            {
+                var numberProductsCreated = await repo.InsertAsync(newproduct);
+
+                return Ok($"{numberProductsCreated} new products created");
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex.Message, "Error adding new product");
+                return StatusCode(StatusCodes.Status500InternalServerError, "Internal server error");
+            }
+        }
+
+        [HttpPost("{id")]
+        public async Task<IActionResult> UpdateProductAsync(int id, ProductDto updatedProduct)
+        {
+            try
+            {
+                if(await repo.FindByIdAnsync(id) == null)
+                {
+                    return NotFound($"Product with id {id} not found");
+                }
+                var numberProductsUpdated = await repo.UpdateAsync(id, updatedProduct);
+                return Ok($"{numberProductsUpdated} products updated");
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex.Message, "Error updating product with ID {ProudctID}", id);
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+
+        }
+
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteProductAsync(int id)
+        {
+            try
+            {
+                if(await repo.FindByIdAnsync(id) == null)
+                {
+                    return NotFound($"Product with id {id} not found");
+                }
+                
+                var numberProductsDeleted = await repo.DeleteAsync(id);
+                
+                return Ok($"{numberProductsDeleted} products deleted");
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex.Message, "Error deleting product with ID {ProductID}", id);
+                
+                return StatusCode(StatusCodes.Status500InternalServerError, "internal server error");
+            }
+        }
+
     }
 }

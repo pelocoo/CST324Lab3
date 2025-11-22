@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.12.35527.113 d17.12
+VisualStudioVersion = 17.12.35527.113
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CST324Lab3MyGuitarShop.api", "CST324Lab3MyGuitarShop.api.csproj", "{04DB79A6-F288-4D91-AB91-7A2989865751}"
 	ProjectSection(ProjectDependencies) = postProject
@@ -12,6 +12,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyGuitarShop.Common", "..\MyGuitarShop.Common\MyGuitarShop.Common.csproj", "{823F64D1-BD91-47B3-BB1C-E9A9ED915C2E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyGuitarShop.Data.Ado", "..\MyGuitarShop.Data.Ado\MyGuitarShop.Data.Ado.csproj", "{7B487DCB-3B70-4FFA-BF53-DC8BCCB3BE96}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyGuitarShop.Data.MongoDb", "..\MyGuitarShop.Data.MongoDb\MyGuitarShop.Data.MongoDb.csproj", "{884243D3-4ED5-4F1C-9786-36E214A6584B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -31,6 +33,10 @@ Global
 		{7B487DCB-3B70-4FFA-BF53-DC8BCCB3BE96}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7B487DCB-3B70-4FFA-BF53-DC8BCCB3BE96}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7B487DCB-3B70-4FFA-BF53-DC8BCCB3BE96}.Release|Any CPU.Build.0 = Release|Any CPU
+		{884243D3-4ED5-4F1C-9786-36E214A6584B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{884243D3-4ED5-4F1C-9786-36E214A6584B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{884243D3-4ED5-4F1C-9786-36E214A6584B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{884243D3-4ED5-4F1C-9786-36E214A6584B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
