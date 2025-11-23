@@ -34,7 +34,7 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
         {
             try
             {
-                var product = await repo.FindByIdAnsync(id);
+                var product = await repo.FindByIdAsync(id);
                 if (product == null)
                 {
                     return NotFound();
@@ -64,12 +64,12 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
             }
         }
 
-        [HttpPost("{id")]
+        [HttpPost("{id}")]
         public async Task<IActionResult> UpdateProductAsync(int id, ProductDto updatedProduct)
         {
             try
             {
-                if(await repo.FindByIdAnsync(id) == null)
+                if(await repo.FindByIdAsync(id) == null)
                 {
                     return NotFound($"Product with id {id} not found");
                 }
@@ -90,7 +90,7 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
         {
             try
             {
-                if(await repo.FindByIdAnsync(id) == null)
+                if(await repo.FindByIdAsync(id) == null)
                 {
                     return NotFound($"Product with id {id} not found");
                 }

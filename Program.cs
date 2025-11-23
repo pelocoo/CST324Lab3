@@ -12,6 +12,7 @@ using Microsoft.Extensions.DependencyInjection;
 using System;
 using MongoDB.Driver;
 using Microsoft.AspNetCore.Mvc.Controllers;
+//using MyGuitarShop.Data.MongoDb.Services;
 
 
 
@@ -21,13 +22,19 @@ namespace CST324Lab3MyGuitarShop
     {
         public static async Task Main(string[] args)
         {
-           // try
-            //{
+            try
+            {
                 var builder = WebApplication.CreateBuilder(args);
 
                 AddLogging(builder);
 
                 AddServices(builder);
+
+                builder.Host.UseDefaultServiceProvider(options =>
+                {
+                    options.ValidateOnBuild = true;
+                    options.ValidateScopes = true;
+                });
 
                 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
                 if (builder.Environment.IsDevelopment())
@@ -45,14 +52,14 @@ namespace CST324Lab3MyGuitarShop
                 }
                 ConfigureApplication(app);
                 await app.RunAsync();
-/*
+
             }
             catch (Exception ex)
             {
 
                 if(Debugger.IsAttached) Debugger.Break();
                 Console.WriteLine(ex.Message);
-            }*/
+            }
 
            
         }
@@ -86,9 +93,6 @@ namespace CST324Lab3MyGuitarShop
 
             app.UseAuthorization();
 
-            var controllerTypes = app.Services.GetService<IEnumerable<ControllerActionDescriptor>>();
-            Console.WriteLine("Controllers: " + (controllerTypes == null ? "null" : "found"));
-
 
             app.MapControllers();
 
@@ -103,23 +107,22 @@ namespace CST324Lab3MyGuitarShop
 
             builder.Services.AddScoped<IRepository<ProductDto>, ProductRepo>();
 
-          
+
 
             //MongoDB Specific
-            var mongoConnectionString = builder.Configuration.GetConnectionString("MongoDb")
-                ?? throw new InvalidOperationException("MongoDb connection string not found.");
+            var mongoConnectionString = builder.Configuration.GetConnectionString("MongoDb") ?? throw new InvalidOperationException("MongoDb connection string not found."); 
+            
+            builder.Services.AddSingleton<IMongoClient, MongoClient>(_ => new MongoClient(mongoConnectionString)); 
+            
+            builder.Services.AddSingleton<IMongoDatabase>(sp => 
+            { 
+                var mongoClient = sp.GetRequiredService<IMongoClient>(); 
+                return mongoClient.GetDatabase("MyGuitarShopCluster"); 
+            });
 
 
-            Console.WriteLine("Creating MongoClient...");
-
-            builder.Services.AddSingleton<IMongoClient>(sp =>
-            {
-                Console.WriteLine("MongoClient factory invoked");
-                var mongoClient = new MongoClient(mongoConnectionString);
-                Console.WriteLine("MongoClient created OK");
-                return mongoClient;
-            }); 
-
+            //builder.Services.AddScoped<MongoProductServices>();
+                
             // Add services to the container
             builder.Services.AddControllers();
         }
