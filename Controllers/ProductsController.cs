@@ -4,6 +4,7 @@ using MyGuitarShop.Data.Ado.Repository;
 using MyGuitarShop.Data.Ado.Entities;
 using MyGuitarShop.Common.Interfaces;
 using MyGuitarShop.Common.DTOs;
+using System.Numerics;
 
 namespace CST324Lab3MyGuitarShop.api.Controllers
 {
@@ -11,7 +12,7 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
     [ApiController]
     public class ProductsController(
         ILogger<ProductsController> logger,
-        IRepository<ProductDto> repo
+        IRepository<ProductEntity, int> repo
         ) : ControllerBase
     {
         [HttpGet]
@@ -49,7 +50,7 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateProductAsunc(ProductDto newproduct)
+        public async Task<IActionResult> CreateProductAsunc(ProductEntity newproduct)
         {
             try
             {
@@ -65,7 +66,7 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
         }
 
         [HttpPost("{id}")]
-        public async Task<IActionResult> UpdateProductAsync(int id, ProductDto updatedProduct)
+        public async Task<IActionResult> UpdateProductAsync(int id, ProductEntity updatedProduct)
         {
             try
             {

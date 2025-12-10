@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using MyGuitarShop.Common.Interfaces;
 using MyGuitarShop.Common.DTOs;
+using MyGuitarShop.Data.Ado.Entities;
 
 namespace CST324Lab3MyGuitarShop.api.Controllers
 {
@@ -9,7 +10,7 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
     [ApiController]
     public class CustomersController(
         ILogger<CustomersController> logger,
-        IRepository<CustomerDto> repo
+        IRepository<CustomerEntity, int> repo
     ) : ControllerBase
     {
         [HttpGet]
@@ -46,7 +47,7 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateCustomerAsync(CustomerDto newCustomer)
+        public async Task<IActionResult> CreateCustomerAsync(CustomerEntity newCustomer)
         {
             try
             {
@@ -61,7 +62,7 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
         }
 
         [HttpPost("{id}")]
-        public async Task<IActionResult> UpdateCustomerAsync(int id, CustomerDto updatedCustomer)
+        public async Task<IActionResult> UpdateCustomerAsync(int id, CustomerEntity updatedCustomer)
         {
             try
             {

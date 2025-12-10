@@ -12,6 +12,10 @@ using Microsoft.Extensions.DependencyInjection;
 using System;
 using MongoDB.Driver;
 using Microsoft.AspNetCore.Mvc.Controllers;
+using Microsoft.EntityFrameworkCore;
+using MyGuitarShop.Data.EFCore.Data;
+using MyGuitarShop.Data.EFCore.Repositories;
+using MyGuitarShop.Data.MongoDb.Services;
 //using MyGuitarShop.Data.MongoDb.Services;
 
 
@@ -29,6 +33,8 @@ namespace CST324Lab3MyGuitarShop
                 AddLogging(builder);
 
                 AddServices(builder);
+
+
 
                 builder.Host.UseDefaultServiceProvider(options =>
                 {
@@ -105,12 +111,35 @@ namespace CST324Lab3MyGuitarShop
 
             builder.Services.AddSingleton(new SqlConnectionFactory(connectionString));
 
-            builder.Services.AddScoped<IRepository<ProductDto>, ProductRepo>();
+            //builder.Services.AddScoped<MongoProductService>();
+            builder.Services.AddSingleton<MongoProductService>();
 
 
+
+            builder.Services.AddScoped<IRepository<ProductEntity, int>, ProductRepo>();
+            builder.Services.AddScoped<IRepository<AddressEntity, int>, AddressRepo>();
+            builder.Services.AddScoped<IRepository<AdministratorEntity, int>, AdministratorRepo>();
+            builder.Services.AddScoped<IRepository<CategoryEntity, int>, CategoryRepo>();
+            builder.Services.AddScoped<IRepository<CustomerEntity, int>, CustomerRepo>();
+            builder.Services.AddScoped<IRepository<OrderItemEntity, int>, OrderItemsRepo>();
+            builder.Services.AddScoped<IRepository<OrderEntity, int>, OrderRepo>();
+
+
+
+            builder.Services.AddDbContextFactory<MyGuitarShopContext>(options =>
+                options.UseSqlServer(connectionString));
+
+            builder.Services.AddScoped<ProductRepository>();
+            builder.Services.AddScoped<OrderRepository>();
+            builder.Services.AddScoped<AddressRepository>();
+            builder.Services.AddScoped<AdministratorRepository>();
+            builder.Services.AddScoped<OrderItemRepository>();
+            builder.Services.AddScoped<CategoryRepository>();
+            builder.Services.AddScoped<CustomerRepository>();
 
             //MongoDB Specific
-            var mongoConnectionString = builder.Configuration.GetConnectionString("MongoDb") ?? throw new InvalidOperationException("MongoDb connection string not found."); 
+            var mongoConnectionString = builder.Configuration.GetConnectionString("MongoDb") 
+                ?? throw new InvalidOperationException("MongoDb connection string not found."); 
             
             builder.Services.AddSingleton<IMongoClient, MongoClient>(_ => new MongoClient(mongoConnectionString)); 
             
@@ -121,10 +150,10 @@ namespace CST324Lab3MyGuitarShop
             });
 
 
-            //builder.Services.AddScoped<MongoProductServices>();
+            builder.Services.AddScoped<MongoProductServices>();
                 
             // Add services to the container
-            builder.Services.AddControllers();
+            builder.Services.AddControllers().AddControllersAsServices();
         }
     }
 }

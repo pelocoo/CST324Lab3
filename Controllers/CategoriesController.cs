@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using MyGuitarShop.Common.Interfaces;
 using MyGuitarShop.Common.DTOs;
+using MyGuitarShop.Data.Ado.Entities;
 
 namespace CST324Lab3MyGuitarShop.api.Controllers
 {
@@ -9,7 +10,7 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
     [ApiController]
     public class CategoriesController(
         ILogger<CategoriesController> logger,
-        IRepository<CategoryDto> repo
+        IRepository<CategoryEntity, int> repo
     ) : ControllerBase
     {
         [HttpGet]
@@ -46,7 +47,7 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateCategoryAsync(CategoryDto newCategory)
+        public async Task<IActionResult> CreateCategoryAsync(CategoryEntity newCategory)
         {
             try
             {
@@ -61,7 +62,7 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
         }
 
         [HttpPost("{id}")]
-        public async Task<IActionResult> UpdateCategoryAsync(int id, CategoryDto updatedCategory)
+        public async Task<IActionResult> UpdateCategoryAsync(int id, CategoryEntity updatedCategory)
         {
             try
             {

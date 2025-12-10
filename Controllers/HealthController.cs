@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using MongoDB.Driver;
 using MyGuitarShop.Data.Ado.Factories;
+using MyGuitarShop.Data.EFCore.Data;
 
 namespace CST324Lab3MyGuitarShop.api.Controllers
 {
@@ -10,6 +12,7 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
     public class HealthController(
         ILogger<HealthController> logger,
         SqlConnectionFactory sqlConnectionFactory,
+        MyGuitarShopContext dbContext,
         IMongoClient mongoClient)
         : ControllerBase
     {
@@ -26,7 +29,7 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
                 return StatusCode(503, "Unhealthy");
             }
         }
-        [HttpGet("db")]
+        [HttpGet("db/ado")]
         public IActionResult GetDbHealth()
         {
             try
@@ -41,7 +44,26 @@ namespace CST324Lab3MyGuitarShop.api.Controllers
             }
         }
 
-        [HttpGet("db/mongo")]
+        [HttpGet("db/efcore")]
+        public async Task<IActionResult> GetDbContextHealthAsync()
+        {
+            try
+            {
+                if (!await dbContext.Database.CanConnectAsync())
+                    throw new Exception("Cannot connect to EF Core Database via EFCore DbContext");
+
+                return Ok(new { Message = "EF Core Database Connection Successfu!", dbContext.Database.GetDbConnection().Database });
+
+            }
+            catch (Exception)
+            {
+                logger.LogCritical("EF Core Database health check failed");
+                return StatusCode(503, "Database Unhealthy via EFCore DbContext");
+            }
+        }
+
+
+            [HttpGet("db/mongo")]
         public async Task<IActionResult> GetMongoHealthAsync()
         {
             try

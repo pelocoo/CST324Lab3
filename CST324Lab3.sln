@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyGuitarShop.Data.Ado", "..
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyGuitarShop.Data.MongoDb", "..\MyGuitarShop.Data.MongoDb\MyGuitarShop.Data.MongoDb.csproj", "{884243D3-4ED5-4F1C-9786-36E214A6584B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyGuitarShop.Data.EFCore", "..\MyGuitarShop.Data.EFCore\MyGuitarShop.Data.EFCore.csproj", "{6B2F4103-1DE5-4DF1-9ED2-DA43B0DE0E58}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -37,6 +39,10 @@ Global
 		{884243D3-4ED5-4F1C-9786-36E214A6584B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{884243D3-4ED5-4F1C-9786-36E214A6584B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{884243D3-4ED5-4F1C-9786-36E214A6584B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B2F4103-1DE5-4DF1-9ED2-DA43B0DE0E58}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B2F4103-1DE5-4DF1-9ED2-DA43B0DE0E58}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B2F4103-1DE5-4DF1-9ED2-DA43B0DE0E58}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B2F4103-1DE5-4DF1-9ED2-DA43B0DE0E58}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
